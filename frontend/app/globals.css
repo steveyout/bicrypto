@@ -5,6 +5,10 @@
 /* Import the variables CSS file */
 @import "../styles/variables.css";
 
+/* Import Kraken theme and 3D text effects */
+@import "../styles/themes/kraken.css";
+@import "../styles/3d-text-effects.css";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
@@ -844,12 +848,12 @@ body > [data-testid*="modal"] {
   padding: 1rem;
   margin: 1rem 0;
   overflow-x: auto;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Monaco, Consolas, monospace;
   font-size: 0.875rem;
 }
 
 .wysiwyg-content code {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Monaco, Consolas, monospace;
   font-size: 0.875em;
   background-color: hsl(var(--muted));
   padding: 0.125rem 0.25rem;

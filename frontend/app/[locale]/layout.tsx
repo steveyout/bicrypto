@@ -12,8 +12,10 @@ import { getSettings } from "@/lib/fetchers/settings";
 import ConditionalLayoutProvider from "@/components/layout/conditional-layout-provider";
 import { SettingsStatus } from "@/components/development/settings-status";
 import { GlobalAuthDetector } from "@/components/auth/global-auth-detector";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { getTranslations } from "next-intl/server";
+import { PWAProvider } from "@/components/providers/pwa-provider";
+import { PWAInstallPrompt } from "@/components/pwa/install-prompt";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,6 +25,13 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+  weight: ['400', '500', '600', '700', '800'],
 });
 
 export const metadata = {
@@ -231,6 +240,9 @@ export default async function RootLayout(
           <link rel="icon" type="image/webp" sizes="32x32" href="/img/logo/favicon-32x32.webp" />
           <link rel="icon" type="image/webp" sizes="96x96" href="/img/logo/favicon-96x96.webp" />
           <link rel="apple-touch-icon" sizes="180x180" href="/img/logo/apple-icon-180x180.webp" />
+          {/* PWA Manifest */}
+          <link rel="manifest" href="/manifest.json" />
+          <meta name="theme-color" content="#4F46E5" />
           {/* Conditionally load TradingView library if chart type is set to TradingView */}
           {settings?.chartType === "TRADINGVIEW" && (
             <script
@@ -240,7 +252,7 @@ export default async function RootLayout(
           )}
         </head>
         <body 
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+          className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased`}
           style={{ "--radius": "0.5rem" } as React.CSSProperties}
           suppressHydrationWarning
         >
@@ -252,9 +264,11 @@ export default async function RootLayout(
             >
               <DirectionProvider locale={locale}>
                 <ConditionalLayoutProvider>
+                  <PWAProvider />
                   {children}
                   <SettingsStatus />
                   <GlobalAuthDetector />
+                  <PWAInstallPrompt />
                 </ConditionalLayoutProvider>
               </DirectionProvider>
             </Providers>
